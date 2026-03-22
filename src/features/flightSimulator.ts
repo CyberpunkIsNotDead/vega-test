@@ -29,7 +29,7 @@ class FlightSimulator {
   }
 
   // calculate speed in meters per millisecond
-  private get speedMetersPerMillisecond(): number {
+  private get _speedMetersPerMillisecond(): number {
     return (this._speedKmH * 1000) / MILLISECONDS_IN_HOUR
   }
 
@@ -57,7 +57,7 @@ class FlightSimulator {
     }
 
     // start interval tick
-    this._interval = setInterval(this.tick, INTERVAL_STEP)
+    this._interval = setInterval(this._tick, INTERVAL_STEP)
   }
 
   // pause simulation (keeps current position)
@@ -85,8 +85,8 @@ class FlightSimulator {
   }
 
   // called every interval step
-  private tick = () => {
-    this.move()
+  private _tick = () => {
+    this._move()
 
     // stop when destination reached
     if (this._totalDistanceMeters >= this.maxDistance) {
@@ -100,8 +100,8 @@ class FlightSimulator {
   }
 
   // calculate next position
-  private move() {
-    const step = this.speedMetersPerMillisecond * INTERVAL_STEP
+  private _move() {
+    const step = this._speedMetersPerMillisecond * INTERVAL_STEP
 
     this._totalDistanceMeters = Math.min(
       this._totalDistanceMeters + step,
